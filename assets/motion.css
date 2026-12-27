@@ -1,0 +1,168 @@
+/* Murman motion. One language, taken from the drawing set the site is built on.
+   1. Things are drawn in, once, as they come into view: rules extend from the left, headings are lettered
+      left to right, line drawings stroke in and then take their fills.
+   2. Paper settles: sheets, cards and tiles come to rest a few pixels from where they started. Nothing bounces.
+   3. Figures are dimensioned: in the statement of returns a dimension line extends under each figure.
+   4. The page is one surface: each change of ground arrives on the letterhead diagonal and levels out,
+      and a dimension line under the header measures how far you have read.
+   5. Between pages the header holds still, the sheet cross-fades and the hero drawing changes in place.
+   6. With reduced motion, without script, or if the script fails, everything is simply there.
+   Entrance states only apply under html.mo, which motion.js adds. */
+
+:root{
+  --mo-ease:cubic-bezier(.16,1,.3,1);        /* arrivals: quick start, long settle */
+  --mo-ease-line:cubic-bezier(.5,0,.15,1);   /* a line being ruled: even pressure, soft stop */
+  --mo-fast:180ms; --mo-base:460ms; --mo-slow:700ms; --mo-draw:600ms;
+  --mo-rise:14px;
+}
+
+/* ---- Smooth scroll (Lenis, fine pointers only). These are the rules Lenis expects. ---- */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* ---- Entrances. JS tags a block with data-mo and .mo-pre while it waits below the fold,
+        swaps .mo-pre for .mo-run when it enters, then removes every trace. ---- */
+
+/* rise: paper settling */
+.mo .mo-pre[data-mo="rise"]{opacity:0;translate:0 var(--mo-rise)}
+.mo .mo-run[data-mo="rise"]{transition:opacity var(--mo-base) ease-out var(--mo-d,0ms),translate var(--mo-slow) var(--mo-ease) var(--mo-d,0ms)}
+
+/* letter: a heading lettered from the left */
+.mo .mo-pre[data-mo="letter"]{clip-path:inset(-.2em 100% -.25em -.1em)}
+.mo .mo-run[data-mo="letter"]{clip-path:inset(-.2em -.1em -.25em -.1em);transition:clip-path var(--mo-slow) var(--mo-ease-line) var(--mo-d,0ms)}
+
+/* rules: any hairline a block already has (data-mo-edge t or b) is drawn from the left.
+   The real border is held transparent while the drawn one stands in for it. */
+.mo [data-mo-edge]{position:relative}
+.mo [data-mo-edge="t"]{border-top-color:transparent}
+.mo [data-mo-edge="b"]{border-bottom-color:transparent}
+.mo [data-mo-edge]::after{content:"";position:absolute;left:0;right:0;height:var(--mo-rule-w,1px);background:var(--mo-rule,currentColor);transform-origin:0 50%;pointer-events:none}
+.mo [data-mo-edge="t"]::after{top:calc(var(--mo-rule-w,1px) * -1)}
+.mo [data-mo-edge="b"]::after{bottom:calc(var(--mo-rule-w,1px) * -1)}
+.mo .mo-pre[data-mo-edge]::after{transform:scaleX(0)}
+.mo .mo-run[data-mo-edge]::after{transition:transform var(--mo-slow) var(--mo-ease-line) var(--mo-d,0ms)}
+
+/* row: a schedule row. Its rule is drawn, then its entries are written in. */
+.mo .mo-pre[data-mo="row"]>*{opacity:0;translate:0 10px}
+.mo .mo-run[data-mo="row"]>*{transition:opacity var(--mo-base) ease-out calc(var(--mo-d,0ms) + 140ms),translate var(--mo-slow) var(--mo-ease) calc(var(--mo-d,0ms) + 140ms)}
+
+/* step: the marker lands, the words follow, the dashed connector runs on to the next step */
+.mo .mo-pre[data-mo="step"]::before{opacity:0;scale:.6}
+.mo .mo-pre[data-mo="step"]>*{opacity:0;translate:0 10px}
+.mo .mo-pre[data-mo="step"]::after{clip-path:inset(0 100% 0 0)}
+.mo .mo-run[data-mo="step"]::before{transition:opacity 260ms ease-out var(--mo-d,0ms),scale var(--mo-base) var(--mo-ease) var(--mo-d,0ms)}
+.mo .mo-run[data-mo="step"]>*{transition:opacity var(--mo-base) ease-out calc(var(--mo-d,0ms) + 90ms),translate var(--mo-slow) var(--mo-ease) calc(var(--mo-d,0ms) + 90ms)}
+.mo .mo-run[data-mo="step"]::after{clip-path:inset(0 0 0 0);transition:clip-path 340ms var(--mo-ease-line) calc(var(--mo-d,0ms) + 80ms)}
+@media (max-width:900px){.mo .mo-pre[data-mo="step"]::after{clip-path:inset(0 0 100% 0)}}
+
+/* sheet: a document dropped onto the table. Uses translate and rotate so the sheet keeps its own resting tilt. */
+.mo .mo-pre[data-mo="sheet"]{opacity:0;translate:0 -22px;rotate:-3.5deg}
+.mo .mo-run[data-mo="sheet"]{transition:opacity 320ms ease-out var(--mo-d,0ms),translate var(--mo-slow) var(--mo-ease) var(--mo-d,0ms),rotate var(--mo-slow) var(--mo-ease) var(--mo-d,0ms)}
+
+/* unroll: a table or statement filled in from its head row down */
+.mo .mo-pre[data-mo="unroll"]{opacity:0;clip-path:inset(0 0 100% 0 round 14px)}
+.mo .mo-run[data-mo="unroll"]{clip-path:inset(0 0 0 0 round 14px);transition:opacity 240ms ease-out var(--mo-d,0ms),clip-path var(--mo-slow) var(--mo-ease-line) var(--mo-d,0ms)}
+
+/* draw: a line drawing. The frame fades in, strokes are drawn, fills and labels follow.
+   motion.js sets pathLength="1" on each stroked shape so one dash is the whole line. */
+.mo .mo-pre[data-mo="draw"]{opacity:0}
+.mo .mo-run[data-mo="draw"]{transition:opacity 300ms ease-out var(--mo-d,0ms)}
+.mo [data-mo="draw"] [data-mo-s]{stroke-dasharray:1 2}
+.mo .mo-pre[data-mo="draw"] [data-mo-s]{stroke-dashoffset:1.02;fill-opacity:0}
+.mo .mo-run[data-mo="draw"] [data-mo-s]{stroke-dashoffset:0;transition:stroke-dashoffset var(--mo-draw) var(--mo-ease-line) calc(var(--mo-d,0ms) + var(--mo-sd,0ms)),fill-opacity 360ms ease-out calc(var(--mo-d,0ms) + var(--mo-sd,0ms) + 340ms)}
+.mo .mo-pre[data-mo="draw"] [data-mo-f]{opacity:0}
+.mo .mo-run[data-mo="draw"] [data-mo-f]{transition:opacity 420ms ease-out calc(var(--mo-d,0ms) + var(--mo-sd,0ms))}
+
+/* ---- The authored moment: the statement of returns is dimensioned.
+        motion.js wraps each figure so a dimension line, with its two end ticks, can sit under it. ---- */
+.mo-fig{position:relative;display:inline-block}
+.mo-fig-t{display:inline-block}
+.mo-fig::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:9px;color:var(--blue);pointer-events:none;
+  background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 0/2px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/2px 100% no-repeat}
+.navy .mo-fig::after{color:var(--tan)}
+.mo .mo-pre[data-mo="stmt"]>:not(.fig),.mo .mo-pre[data-mo="stmt"]>.fig>:not(.mo-fig){opacity:0;translate:0 10px}
+.mo .mo-pre[data-mo="stmt"] .mo-fig-t{opacity:0;translate:0 -.26em}
+.mo .mo-pre[data-mo="stmt"] .mo-fig::after{clip-path:inset(0 100% 0 0)}
+.mo .mo-run[data-mo="stmt"]>:not(.fig){transition:opacity var(--mo-base) ease-out calc(var(--mo-d,0ms) + 120ms),translate var(--mo-slow) var(--mo-ease) calc(var(--mo-d,0ms) + 120ms)}
+.mo .mo-run[data-mo="stmt"] .mo-fig::after{clip-path:inset(0 0 0 0);transition:clip-path 560ms var(--mo-ease-line) calc(var(--mo-d,0ms) + 180ms)}
+.mo .mo-run[data-mo="stmt"] .mo-fig-t{transition:opacity 360ms ease-out calc(var(--mo-d,0ms) + 400ms),translate var(--mo-slow) var(--mo-ease) calc(var(--mo-d,0ms) + 400ms)}
+.mo .mo-run[data-mo="stmt"]>.fig>:not(.mo-fig),.mo .mo-run[data-mo="stmt"]>.fig~*{transition:opacity var(--mo-base) ease-out calc(var(--mo-d,0ms) + 560ms),translate var(--mo-slow) var(--mo-ease) calc(var(--mo-d,0ms) + 560ms)}
+
+/* ---- Between sections: the next ground arrives on the letterhead diagonal and levels out as it
+        reaches the middle of the screen. motion.js scales .mo-seam from 1 to 0 with the scroll. ---- */
+.mo-has-seam{position:relative}
+.mo-seam{position:absolute;left:0;right:0;bottom:-1px;pointer-events:none;transform-origin:50% 100%}
+.mo-seam::before,.mo-seam::after{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.mo-seam::before{display:none;background:var(--blue)}
+.mo-seam::after{background:var(--mo-seam-c,#fff)}
+.mo-seam.is-ink::before{display:block}
+.mo-seam.is-ink::after{clip-path:polygon(0 100%,100% 24%,100% 100%)}
+
+/* ---- Reading progress: a dimension line under the sticky header, with its end tick ---- */
+.mo-progress{position:absolute;left:0;right:0;bottom:-1px;height:8px;pointer-events:none;overflow:hidden}
+.mo-progress i,.mo-progress b{position:absolute;left:0;bottom:0;background:var(--blue)}
+.mo-progress i{width:100%;height:2px;transform:scaleX(0);transform-origin:0 50%}
+.mo-progress b{width:2px;height:8px;transform:translateX(-4px)}
+
+/* ---- Journey rail, home page, wide screens: a scale rule at the edge of the sheet ---- */
+.mo-rail{display:none}
+@media (min-width:1280px){
+  .mo-rail{display:block;position:fixed;right:10px;top:50%;z-index:40;translate:0 -50%;opacity:0;pointer-events:none;transition:opacity var(--mo-fast) ease-out}
+  .mo-rail.is-on,.mo-rail:focus-within{opacity:1;pointer-events:auto}
+  .mo-rail ol{display:grid;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:99px;padding:8px 0;box-shadow:0 1px 2px rgba(7,15,90,.08)}
+  .mo-rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:28px;height:24px;padding-right:8px;border-radius:99px;text-decoration:none}
+  .mo-rail a::before{content:"";width:8px;height:2px;border-radius:1px;background:var(--navy);opacity:.58;transform-origin:100% 50%;transition:scale var(--mo-fast) ease-out,opacity var(--mo-fast) ease-out,background-color var(--mo-fast) ease-out}
+  .mo-rail a:hover::before,.mo-rail a:focus-visible::before{opacity:1}
+  .mo-rail a[aria-current]::before{background:var(--blue);opacity:1;scale:1.75 1}
+  .mo-rail a:focus-visible{outline-offset:0}
+  .mo-rail-label{position:absolute;right:calc(100% + 10px);top:50%;translate:6px -50%;max-width:17rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--navy);color:#fff;font-family:var(--f-head);font-weight:700;font-size:.75rem;line-height:1.2;padding:.4rem .65rem;border-radius:4px;opacity:0;pointer-events:none;transition:opacity var(--mo-fast) ease-out,translate var(--mo-fast) ease-out}
+  .mo-rail a:hover .mo-rail-label,.mo-rail a:focus-visible .mo-rail-label{opacity:1;translate:0 -50%}
+}
+
+/* The jump bar marks the section being read */
+.jump a[aria-current]{color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
+/* A section reached from a link takes focus without drawing a box round the whole section */
+[data-mo-target]:focus{outline:none}
+
+/* ---- Page changes. The real site moves between documents; the preview swaps one page for another.
+        Both use view transitions with the same parts held and the same movement. ---- */
+@view-transition{navigation:auto}
+.site-head{view-transition-name:mo-head}
+.dock{view-transition-name:mo-dock}
+.page-hero figure{view-transition-name:mo-figure}
+
+@keyframes mo-vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes mo-vt-in{from{opacity:0;transform:translateY(18px)}}
+@keyframes mo-vt-under{from{transform:translateY(18px)}}
+@keyframes mo-vt-out-back{to{opacity:0;transform:translateY(10px)}}
+@keyframes mo-vt-under-back{from{transform:translateY(-18px)}}
+@keyframes mo-fade{from{opacity:0}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* The new sheet is whole from the first frame and slides into place underneath; the old one fades off the top
+     of it. Nothing dips to the bare background on the way. */
+  ::view-transition-old(root){animation:mo-vt-out 200ms ease-out both;mix-blend-mode:normal;z-index:1}
+  ::view-transition-new(root){animation:mo-vt-under 440ms var(--mo-ease) both;mix-blend-mode:normal}
+  .mo-back::view-transition-old(root){animation-name:mo-vt-out-back}
+  .mo-back::view-transition-new(root){animation-name:mo-vt-under-back}
+  ::view-transition-group(mo-head),::view-transition-group(mo-dock){animation-duration:360ms;animation-timing-function:var(--mo-ease)}
+  ::view-transition-group(mo-figure){animation-duration:520ms;animation-timing-function:var(--mo-ease)}
+  ::view-transition-old(mo-figure),::view-transition-new(mo-figure){animation-duration:420ms}
+  ::view-transition-new(mo-figure):only-child{animation:mo-vt-in 380ms var(--mo-ease) 120ms both}
+  ::view-transition-old(mo-figure):only-child{animation:mo-vt-out 200ms ease-out both}
+  /* Browsers with no view transitions at all: the page fades in */
+  @supports not (view-transition-name:none){main{animation:mo-fade 280ms ease-out both}}
+}
+@media (prefers-reduced-motion:reduce){
+  .page-hero figure{view-transition-name:none}
+  ::view-transition-group(*){animation-duration:.01s}
+  ::view-transition-old(*),::view-transition-new(*){animation-duration:150ms}
+}
+
+@media print{
+  .mo-rail,.mo-progress,.mo-seam{display:none!important}
+  .mo .mo-pre,.mo .mo-pre>*,.mo .mo-pre .mo-fig-t,.mo .mo-pre::before,.mo .mo-pre::after,.mo .mo-pre .mo-fig::after{opacity:1!important;translate:none!important;rotate:none!important;scale:none!important;clip-path:none!important;transform:none!important}
+  .mo .mo-pre [data-mo-s]{stroke-dashoffset:0!important;fill-opacity:1!important}
+}

@@ -1,125 +1,234 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
 <head>
-<!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYKR4YRTDZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZYKR4YRTDZ');</script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Green FSI Estimator | Murman Engineering</title>
-<meta name="description" content="Free tool: estimate the additional built-up area and sale value a green building rating can unlock on your plot under Maharashtra's UDCPR green building incentive.">
-<meta property="og:title" content="Green FSI Estimator: Murman Engineering">
-<meta property="og:description" content="See what a silver, gold or platinum green building rating adds to your plot under Maharashtra's UDCPR.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.murmanengineering.com/tools/green-fsi/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green FSI estimator for UDCPR plots | Murman Engineering</title>
+<meta name="description" content="Estimate the extra floor area (green FSI) a rated green building can earn under Regulation 7.10 of Maharashtra&#x27;s UDCPR. Indicative figures only.">
 <link rel="canonical" href="https://www.murmanengineering.com/tools/green-fsi/">
-<meta property="og:image" content="https://www.murmanengineering.com/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Murman Engineering">
-<meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Green FSI Estimator", "url": "https://www.murmanengineering.com/tools/green-fsi/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "provider": {"@id": "https://www.murmanengineering.com/#org"}, "description": "Estimate the additional built-up area and sale value a green building rating can unlock on a plot under Maharashtra's UDCPR."}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Green FSI estimator for UDCPR plots | Murman Engineering"><meta property="og:description" content="Estimate the extra floor area (green FSI) a rated green building can earn under Regulation 7.10 of Maharashtra&#x27;s UDCPR. Indicative figures only.">
+<meta property="og:url" content="https://www.murmanengineering.com/tools/green-fsi/"><meta property="og:image" content="https://www.murmanengineering.com/assets/og.png">
+<meta name="theme-color" content="#070F5A">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extra.css">
+<link rel="stylesheet" href="/assets/motion.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+
 </head>
 <body>
-
-<header class="site-head">
-  <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Murman Engineering India Pvt Ltd, home"><svg viewBox="0 0 97 118" aria-hidden="true"><path d="M96.23 .14V18.07L48.89 45.21 17.07 27.61V80.94C27.2 87.47 38.11 92.98 48.5 99.17L96.23 72.32V90.25L48.5 117.32 2.47 91.34.77 89.79V.14L48.5 26.98Z"/><path d="M96.23 36.46V54.63L48.27 81.17V63.71Z"/></svg><span><b>MURMAN</b><small>ENGINEERING INDIA PVT LTD</small></span></a>
-    <nav id="site-nav" aria-label="Main">
-      <ul class="site-nav">
-        <li><a href="/services/">Services</a><ul class="sub-nav"><li><a href="/services/near-zero-design-certification/">Near-zero emission design and green building certification</a></li><li><a href="/services/low-carbon-fit-out/">Low-carbon, circular fit-out and finishing</a></li><li><a href="/services/low-carbon-materials/">Low-carbon materials and circularity</a></li><li><a href="/services/clean-construction/">Clean construction and environmental compliance</a></li><li><a href="/services/operations-retrofit/">Operational performance and retrofit</a></li></ul></li>
-        <li><a href="/roof-cooling/">Roof cooling</a></li>
-        <li><a href="/retrofit/">Retrofit</a></li>
-        <li><a href="/why-green/">Why green</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/tools/green-fsi/">Free FSI tool</a></li>
-      </ul>
-    </nav>
-    <div class="head-actions">
-      <a class="btn btn-tan" href="/contact/">Book a meeting</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
-    </div>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="top-bar"><div class="wrap">
+  <span class="where">Commercial buildings in the Mumbai region and Pune</span>
+  <span class="reach"><a href="tel:+918828381670">+91 88283 81670</a><a href="https://wa.me/918828381670">Chat on WhatsApp</a></span>
+</div></div>
+<header class="site-head"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Murman Engineering India Pvt Ltd, home"><svg viewBox="0 0 97 118" aria-hidden="true"><path d="M96.23 .14V18.07L48.89 45.21 17.07 27.61V80.94C27.2 87.47 38.11 92.98 48.5 99.17L96.23 72.32V90.25L48.5 117.32 2.47 91.34.77 89.79V.14L48.5 26.98Z"/><path d="M96.23 36.46V54.63L48.27 81.17V63.71Z"/></svg><span><b>MURMAN</b><small>ENGINEERING INDIA PVT LTD</small></span></a>
+  <nav id="site-nav" aria-label="Main"><ul class="site-nav">
+    <li class="has-mega"><button type="button" aria-expanded="false" aria-controls="mega">What we do <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+      <div class="mega" id="mega">
+        <div class="offers">
+          <a href="/services/plan-green/"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#070F5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" fill="#fff"/><path d="M20 48V26h18v22M20 34h18M20 41h18M29 26v22"/><path d="M38 48V34" /><rect x="28" y="15" width="16" height="11" stroke="#004AAD" stroke-dasharray="4 3" fill="#DCE7F5"/><path d="M14 48h36"/></svg><span><b>Green rating and FSI</b><span>Before you build: the rating and the extra floor area that comes with it.</span></span></a>
+          <a href="/services/build-clean/"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#070F5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 52V14M32 52V14M52 52V14M12 14h40M12 33h40" stroke="#004AAD"/><path d="M8 52h48"/><path d="M16 44h12v8H16zM36 44h12v8H36zM28 44h8" stroke-width="2"/></svg><span><b>Low-carbon materials and fit-out</b><span>While you build: greener materials, laid by our own crews.</span></span></a>
+          <a href="/services/run-cool/"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#070F5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="14" r="6" fill="#B8987F" stroke="none"/><path d="M10 54V30h36v24M6 54h52"/><rect x="7" y="25" width="42" height="6" fill="#fff"/><path d="M38 20L28 8M28 8v8M28 8h8" stroke="#004AAD"/><path d="M18 40h8M30 40h8M18 47h8M30 47h8" stroke-width="2"/></svg><span><b>Roof cooling and retrofit</b><span>After you build: a cooler roof and less power used.</span></span></a>
+        </div>
+        <div class="side"><p>Go straight to</p>
+          <a href="/services/low-carbon-materials/">The materials we bring</a>
+          <a href="/roof-cooling/">Roof cooling options</a>
+          <a href="/retrofit/">Retrofit, step by step</a>
+          <a href="/tools/green-fsi/">Green FSI estimator</a>
+          <a href="/services/">All services and first jobs</a>
+        </div>
+      </div></li>
+    <li><a href="/architects/">For architects</a></li>
+    <li><a href="/why-green/">Why green</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul></nav>
+  <div class="head-actions">
+    <a class="btn btn-primary btn-sm" href="/contact/">Book a meeting</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   </div>
-</header>
-
-<main>
-<section class="hero tool-hero">
-  <div class="wrap">
-    <p class="crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Free tools</p>
+</div></header>
+<main id="main">
+<style>/* move to site.css */
+.statement-head{padding:var(--s5) var(--s6);border-bottom:1px solid var(--line)}
+.statement-head h3{font-size:1.4rem}
+.statement-head p{font-size:var(--t-small);color:var(--ink-2);margin-top:var(--s2)}
+.statement-foot{padding:var(--s5) var(--s6);border-top:1px solid var(--line);background:var(--tan-tint)}
+.statement-foot p{font-size:var(--t-small)}
+.statement-foot .actions{margin-top:var(--s4)}
+.st-table .no{width:3rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.st-table .val{text-align:right;width:13.5rem;font-family:var(--f-head);font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.st-table .unit{width:7.5rem;color:var(--ink-2);font-size:var(--t-meta)}
+.st-table td{vertical-align:middle;padding-block:.65rem}
+.st-table .total .desc{font-size:1.02rem}
+.st-table .total td{padding-block:.9rem}
+.st-table thead th:nth-child(3){text-align:right}
+.st-table label{font-weight:600;color:var(--navy)}
+.st-table .f{display:block;font-family:var(--f-body);font-size:var(--t-meta);font-weight:400;color:var(--ink-2);margin-top:.15rem}
+.st-table .result .val{font-size:1.25rem}
+.st-table .result .unit,.st-table .result .no{color:var(--navy)}
+.st-table .total .val,.st-table .total .unit,.st-table .total .no,.st-table .total .f{color:#fff}
+.st-table .total .val{font-size:1.5rem}
+.st-table .total .unit,.st-table .total .f{font-size:var(--t-meta);font-weight:400;font-family:var(--f-body)}
+.st-table input:focus,.st-table select:focus{border-color:var(--blue);outline:3px solid rgba(0,74,173,.18);outline-offset:0}
+.st-table .wide select{text-align:left;margin-top:.5rem;font-weight:700;color:var(--navy);font-family:var(--f-head)}
+.st-table input{font-family:var(--f-head);font-weight:700;color:var(--navy)}
+@media (min-width:901px){.page-hero.tool .wrap{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:var(--s7)}}
+.page-hero.tool h1{font-size:clamp(2.2rem,3.6vw,3.1rem)}
+.badge-ind{display:inline-block;font-family:var(--f-head);font-weight:700;font-size:var(--t-meta);color:var(--tan-deep);background:var(--tan-tint);border:1.5px solid var(--tan-mid);border-radius:99px;padding:.2rem .7rem;margin-bottom:var(--s3)}
+@media (max-width:700px){
+  .statement-head,.statement-foot{padding:var(--s4)}
+  .st-table,.st-table tbody{display:block}
+  .st-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .st-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .75rem;align-items:center;padding:.85rem var(--s4);border-bottom:1px solid var(--line)}
+  .st-table tbody tr:last-child{border-bottom:0}
+  .st-table td{padding:0;border:0;background:none!important}
+  .st-table .no{display:none}
+  .st-table .desc{grid-column:1/-1}
+  .st-table .val{text-align:left;width:auto}
+  .st-table .unit{width:auto}
+  .st-table input,.st-table select{text-align:left;min-width:0}
+  .st-table .total td{padding:0}
+  .st-table .wide select{font-family:var(--f-body);font-weight:600;font-size:.84rem;padding-inline:.5rem}
+  .page-hero.tool .checks{display:none}
+  .st-table tr.result{background:var(--cool)}
+  .st-table tr.total{background:var(--navy)}
+}
+</style>
+<section class="page-hero tool"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/plan-green/">Green rating and FSI</a><span aria-hidden="true">/</span><span>Green FSI estimator</span></nav>
+    <span class="moment before">Before you build</span>
     <h1>Green FSI estimator</h1>
-    <p class="lead">Maharashtra's Unified Development Control and Promotion Regulations (UDCPR) allow additional FSI for buildings that achieve a green building rating. Enter your plot details to see the indicative additional built-up area and its sale value.</p>
-
-    <form class="statement" id="statement" aria-labelledby="st-title" onsubmit="return false">
+    <p class="lead">Enter your plot. See the extra floor area (green FSI) a rated green building could earn.</p>
+    <p class="note" style="margin-top:var(--s5)">Indicative only. The planning authority decides the figure for a real plot.</p>
+  </div>
+    <div class="statement" role="group" aria-labelledby="st-title">
       <div class="statement-head">
-        <h2 id="st-title">Area statement: green building incentive</h2>
-        <p>Change the shaded cells. The highlighted rows update.</p>
+        <span class="badge-ind">Indicative only</span>
+        <h3 id="st-title" role="heading" aria-level="2">Area statement: green building incentive</h3>
+        <p>Change the shaded cells. The starting values are an illustrative example.</p>
       </div>
       <table class="st-table">
-        <thead><tr><th scope="col">No.</th><th scope="col">Description</th><th scope="col" style="text-align:right">Value</th><th scope="col">Unit</th></tr></thead>
+        <thead><tr><th scope="col">No.</th><th scope="col">Description</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead>
         <tbody>
-          <tr><td class="no">1</td><td class="desc"><label for="st-plot">Plot area</label></td><td class="val"><input id="st-plot" type="number" min="0" step="100" value="10000" inputmode="decimal"></td><td class="unit">sqm</td></tr>
+          <tr><td class="no">1</td><td class="desc"><label for="st-plot">Plot area</label></td><td class="val"><input id="st-plot" type="number" min="0" step="100" value="10000" inputmode="decimal"></td><td class="unit">sq m</td></tr>
           <tr><td class="no">2</td><td class="desc"><label for="st-fsi">Basic FSI permissible</label></td><td class="val"><input id="st-fsi" type="number" min="0" step="0.05" value="1.1" inputmode="decimal"></td><td class="unit">ratio</td></tr>
-          <tr><td class="no">3</td><td class="desc">Basic built-up area<span class="formula">Item 1 × item 2</span></td><td class="val"><span id="st-bua">11,000</span></td><td class="unit">sqm</td></tr>
-          <tr><td class="no">4</td><td class="desc"><label for="st-rating">Green building rating (pre-certified)</label></td><td class="val"><select id="st-rating"><option value="3">Silver, 3%</option><option value="5" selected>Gold, 5%</option><option value="7">Platinum, 7%</option></select></td><td class="unit">IGBC / GRIHA</td></tr>
-          <tr class="gain" id="row-gain"><td class="no">5</td><td class="desc">Additional FSI for green building, UDCPR<span class="formula"><span id="st-pct">5</span>% of item 3 · <span id="st-extra-sqft">5,920 sq ft</span></span></td><td class="val"><span id="st-extra">550</span></td><td class="unit">sqm</td></tr>
-          <tr><td class="no">6</td><td class="desc"><label for="st-rate">Sale rate</label></td><td class="val"><input id="st-rate" type="number" min="0" step="500" value="10000" inputmode="decimal"></td><td class="unit">₹ per sq ft</td></tr>
-          <tr class="total" id="row-total"><td class="no">7</td><td class="desc">Indicative sale value of item 5<span class="formula">Item 5 in sq ft × item 6</span></td><td class="val"><span id="st-value">₹5.92 cr</span></td><td class="unit">before costs</td></tr>
+          <tr><td class="no">3</td><td class="desc">Basic built-up area<span class="f">Item 1 x item 2</span></td><td class="val"><span id="st-bua">11,000</span></td><td class="unit">sq m</td></tr>
+          <tr><td class="no">4</td><td class="desc wide" colspan="2"><label for="st-rating">Rating to be pre-certified</label><span class="f">Incentive on basic FSI, by GRIHA stars or IGBC or LEED level</span><select id="st-rating"><option value="3">3%: GRIHA 3 star, IGBC or LEED Silver</option><option value="5" selected>5%: GRIHA 4 star, IGBC or LEED Gold</option><option value="7">7%: GRIHA 5 star, IGBC or LEED Platinum</option></select></td><td class="unit"></td></tr>
+          <tr class="result" id="row-gain"><td class="no">5</td><td class="desc">Indicative incentive floor area<span class="f"><span id="st-pct">5</span>% of item 3, or <span id="st-extra-sqft">5,920 sq ft</span></span></td><td class="val"><span id="st-extra">550</span></td><td class="unit">sq m</td></tr>
+          <tr><td class="no">6</td><td class="desc"><label for="st-rate">Sale rate</label><span class="f">Your own figure</span></td><td class="val"><input id="st-rate" type="number" min="0" step="500" value="10000" inputmode="decimal"></td><td class="unit">&#8377; per sq ft</td></tr>
+          <tr class="total" id="row-total"><td class="no">7</td><td class="desc">Indicative sale value<span class="f">Item 5 in sq ft x item 6</span></td><td class="val"><span id="st-value">&#8377;5.92 cr</span></td><td class="unit">before costs</td></tr>
         </tbody>
       </table>
-      <div class="statement-foot">
-        <p>Indicative only. The incentive depends on your plot, the planning authority, the rating you pre-certify and the rating you achieve at completion. We confirm the figure for your plot in a free assessment.</p>
-        <a class="btn btn-primary" href="/contact/">Get a free assessment</a>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section class="sec tint">
-  <div class="wrap">
-    <div class="intro"><h2>How the incentive works</h2></div>
-    <div class="columns">
-      <div>
-        <h3>Linked to the rating</h3>
-        <p>The additional FSI depends on the green building rating your project is pre-certified for: 3% for silver, 5% for gold and 7% for platinum, applied to the basic built-up area.</p>
-      </div>
-      <div>
-        <h3>Earned at completion</h3>
-        <p>The committed rating has to be achieved when the building is complete. Murman tracks the rating through to the occupancy certificate so the incentive is protected.</p>
-      </div>
-      <div>
-        <h3>Checked plot by plot</h3>
-        <p>The incentive applies in UDCPR areas such as Navi Mumbai, Thane, Kalyan-Dombivli and Pune. It does not apply in Greater Mumbai, which follows DCPR 2034. Eligibility and the exact figure depend on the planning authority, zoning and the plot itself. A free assessment confirms what applies to your project.</p>
+      <div class="statement-foot" aria-live="off">
+        <p><b>Indicative only.</b> We check the figure for your plot in a free first look.</p>
+        <div class="actions"><a class="btn btn-primary" href="/contact/">Book a meeting</a><a class="btn btn-ghost" href="/services/plan-green/">Green rating and FSI</a></div>
       </div>
     </div>
-  </div>
-</section>
-</main>
+</div></section>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <svg class="mark" viewBox="0 0 97 118" aria-hidden="true"><path d="M96.23 .14V18.07L48.89 45.21 17.07 27.61V80.94C27.2 87.47 38.11 92.98 48.5 99.17L96.23 72.32V90.25L48.5 117.32 2.47 91.34.77 89.79V.14L48.5 26.98Z"/><path d="M96.23 36.46V54.63L48.27 81.17V63.71Z"/></svg>
+<section class="sec" id="how">
+  <div class="wrap split top wide-right">
     <div>
-      <b>MURMAN ENGINEERING INDIA PVT LTD</b>
-      <p>Built like a banyan. Cooler, lower-carbon commercial buildings: design and certification, low-carbon fit-out and materials, clean construction, roof cooling and retrofit.</p>
-      <p>CIN U43301MH2025PTC448225 · © 2026</p>
+      <h2>How the extra floor area works</h2>
+      <p class="lead">Five things in Maharashtra's building rules (UDCPR) decide it.</p>
+      <p class="note" style="margin-top:var(--s4)">Source: <a href="https://www.grihaindia.org/sites/default/files/pdf/Griha-incentives/udcpr-sanctioned.pdf" target="_blank" rel="noopener">UDCPR, Regulation 7.10 (GRIHA-hosted copy)</a></p>
     </div>
-    <div class="lines">
-      <div class="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 88283 81670</span></div>
-      <div class="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@murmanengineering.com</span></div>
-      <div class="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><a href="https://maps.google.com/?cid=12568434866696038131" target="_blank" rel="noopener">Plot No. 31, Sector 1A, CIDCO Services Industrial Area, Koparkhairane, Navi Mumbai 400709</a></div>
-      <div class="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/company/murmanengineeringindiapvtltd" target="_blank" rel="noopener">Murman on LinkedIn</a></div>
-    </div>
-    <nav class="foot-map" aria-label="Site map"><a href="/">Home</a><a href="/services/">Services</a><a href="/roof-cooling/">Roof cooling</a><a href="/retrofit/">Retrofit</a><a href="/why-green/">Why green</a><a href="/about/">About</a><a href="/tools/green-fsi/">Green FSI estimator</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
+    <ul class="sched">
+      <li><h3>3, 5 or 7%</h3><p>On basic FSI, for GRIHA 3, 4 or 5 star, or IGBC or LEED Silver, Gold or Platinum.</p></li>
+      <li><h3>Before plan approval</h3><p>The provisional rating (pre-certification) must be in hand first.</p></li>
+      <li><h3>If the rating is missed</h3><p>The regulation charges a penalty of twice the land cost for that FSI.</p></li>
+      <li><h3>Where it does not apply</h3><p>Greater Mumbai, MIDC areas and NAINA. It applies in areas such as Navi Mumbai, Thane and Pune.</p></li>
+      <li><h3>EDGE</h3><p>Not named in the regulation. Plan for GRIHA, IGBC or LEED.</p></li>
+    </ul>
   </div>
-</footer>
+</section>
 
-<script src="/assets/site.js"></script>
+<section class="sec cool" id="next">
+  <div class="wrap">
+    <div class="gets-row" style="padding-bottom:0">
+      <div class="artefact-wrap">
+        <div class="artefact" data-tag="Example" style="width:100%">
+          <div class="a-head"><b>Green feasibility report</b><span>2 weeks</span></div>
+          <dl><dt>Rating we can reach</dt><dd>IGBC Gold</dd><dt>Extra floor area (5%)</dt><dd class="up">+220 sq m</dd><dt>Added build cost</dt><dd>about 3 to 5%</dd></dl>
+          <p class="a-foot">Example for a 4,000 sq m plot at FSI 1.1 under UDCPR.</p>
+        </div>
+      </div>
+      <div>
+        <span class="moment before">Before you build</span>
+        <h2 style="margin-top:var(--s3)">From an indicative figure to a checked one</h2>
+        <p style="margin-top:var(--s4)">The estimator does the arithmetic. Our feasibility report checks it against your plot and drawings.</p>
+        <p class="note">Murman has not yet delivered a green certification. Certification work runs with accredited professionals and an independent certifier.</p>
+        <div class="actions"><a class="btn btn-primary" href="/services/plan-green/">See Green rating and FSI</a><a class="btn btn-ghost" href="https://wa.me/918828381670">Chat on WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-band" id="enquire"><div class="wrap">
+  <div>
+    <h2>Check the figure for your plot</h2>
+    <p class="lead">Send the plot area, the planning authority and the design stage. We reply within one working day.</p>
+    <div class="reach">
+      <a href="tel:+918828381670"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+91 88283 81670</a>
+      <a href="https://wa.me/918828381670"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.700-1.700-.800-.200-.100-.400-.100-.600.100-.200.300-.700.800-.800 1-.100.200-.300.200-.500.100-.700-.300-1.400-.700-2-1.300-.500-.500-1-1.100-1.300-1.700-.100-.200 0-.400.100-.500l.400-.500c.100-.100.200-.300.200-.400.100-.200 0-.300 0-.500l-.800-1.800c-.200-.400-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.700.700-1 1.500-1 2.400.100 1 .500 2 1.100 2.800 1.100 1.700 2.600 3 4.400 3.900.500.200 1 .400 1.500.500.500.200 1.100.200 1.600.100.700-.100 1.500-.600 1.800-1.300.200-.400.200-.800.200-1.200-.100-.100-.300-.200-.500-.300z"/></svg>Chat on WhatsApp</a>
+      <a href="mailto:info@murmanengineering.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>info@murmanengineering.com</a>
+    </div>
+  </div>
+  <div class="form-card">
+    <form id="quick" novalidate>
+      <h3>Request a meeting</h3>
+      <p>Thirty minutes, at your office, on site or online.</p>
+      <div class="field-row">
+        <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="q-contact">Phone or email</label><input id="q-contact" name="contact" required></div>
+      </div>
+      <div class="field"><label for="q-role">You are</label><select id="q-role" name="role">
+        <option>Architect or designer</option><option>Developer</option><option>Owner or facility head</option><option>PMC or contractor</option><option>Someone else</option></select></div>
+      <div class="field"><label for="q-msg">The building: type, city, size, stage</label><textarea id="q-msg" name="message" rows="3"></textarea></div>
+      <p class="form-err" id="q-err" hidden>Add your name and a phone number or email so we can reach you.</p>
+      <button class="btn btn-primary" type="submit" id="q-submit">Request a meeting</button>
+      <p class="fine">We reply within one working day.</p>
+    </form>
+    <div class="sent" id="q-sent" hidden tabindex="-1">
+      <h3 id="q-sent-title">Your request is ready to send</h3>
+      <p id="q-sent-sub"></p>
+      <pre id="q-sent-text"></pre>
+      <a class="btn btn-wa" id="q-sent-wa" href="https://wa.me/918828381670"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.700-1.700-.800-.200-.100-.400-.100-.600.100-.200.300-.700.800-.800 1-.100.200-.300.200-.500.100-.700-.300-1.400-.700-2-1.300-.500-.500-1-1.100-1.300-1.700-.100-.200 0-.400.100-.500l.400-.500c.100-.100.200-.300.200-.400.100-.200 0-.300 0-.500l-.800-1.800c-.200-.400-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.700.700-1 1.500-1 2.400.100 1 .500 2 1.100 2.800 1.100 1.700 2.600 3 4.400 3.900.500.200 1 .400 1.500.500.500.200 1.100.200 1.600.100.700-.100 1.500-.600 1.800-1.300.200-.400.200-.800.200-1.200-.100-.100-.300-.200-.500-.300z"/></svg>Send on WhatsApp</a>
+      <button class="btn btn-ghost" type="button" id="q-sent-copy">Copy message</button>
+      <button class="btn btn-ghost" type="button" id="q-sent-edit">Edit details</button>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="/" aria-label="Murman Engineering, home"><svg viewBox="0 0 97 118" aria-hidden="true"><path d="M96.23 .14V18.07L48.89 45.21 17.07 27.61V80.94C27.2 87.47 38.11 92.98 48.5 99.17L96.23 72.32V90.25L48.5 117.32 2.47 91.34.77 89.79V.14L48.5 26.98Z"/><path d="M96.23 36.46V54.63L48.27 81.17V63.71Z"/></svg><span><b>MURMAN</b><small>ENGINEERING INDIA PVT LTD</small></span></a>
+      <p>Engineering greener buildings. Green rating and FSI, lower-carbon materials, fit-out, roof cooling and retrofit for commercial buildings.</p>
+      <p>CIN U43301MH2025PTC448225</p>
+    </div>
+    <div><h2>What we do</h2><ul>
+      <li><a href="/services/plan-green/">Green rating and FSI</a></li><li><a href="/services/build-clean/">Materials and fit-out</a></li><li><a href="/services/run-cool/">Roof cooling and retrofit</a></li>
+      <li><a href="/services/low-carbon-materials/">The materials we bring</a></li><li><a href="/roof-cooling/">Roof cooling options</a></li><li><a href="/retrofit/">Retrofit, step by step</a></li></ul></div>
+    <div><h2>Murman</h2><ul>
+      <li><a href="/architects/">For architects</a></li><li><a href="/why-green/">Why green</a></li><li><a href="/about/">About and record</a></li>
+      <li><a href="/tools/green-fsi/">Green FSI estimator</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+    <div><h2>Reach us</h2><ul>
+      <li><a href="tel:+918828381670">+91 88283 81670</a></li><li><a href="https://wa.me/918828381670">Chat on WhatsApp</a></li><li><a href="mailto:info@murmanengineering.com">info@murmanengineering.com</a></li>
+      <li><a href="https://maps.google.com/?cid=12568434866696038131">Plot No. 31, Sector 1A, CIDCO Services Industrial Area, Koparkhairane, Navi Mumbai 400709</a></li><li><a href="https://www.linkedin.com/company/murmanengineeringindiapvtltd">Murman on LinkedIn</a></li></ul></div>
+  </div>
+  <div class="foot-line"><span>&copy; 2026 Murman Engineering India Pvt Ltd</span><span>Prices are quoted on scope.</span></div>
+</div></footer>
+<div class="dock"><a class="btn btn-wa" href="https://wa.me/918828381670"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.700-1.700-.800-.200-.100-.400-.100-.600.100-.200.300-.700.800-.800 1-.100.200-.300.200-.500.100-.700-.300-1.400-.700-2-1.300-.500-.500-1-1.100-1.300-1.700-.100-.200 0-.400.100-.500l.400-.500c.100-.100.200-.300.200-.400.100-.200 0-.300 0-.500l-.800-1.800c-.200-.400-.400-.400-.600-.400h-.500c-.200 0-.500.100-.700.300-.700.700-1 1.500-1 2.400.100 1 .500 2 1.100 2.800 1.100 1.700 2.600 3 4.400 3.900.500.200 1 .400 1.500.500.500.200 1.100.200 1.600.100.700-.100 1.500-.600 1.800-1.300.200-.400.200-.800.200-1.200-.100-.100-.300-.200-.500-.300z"/></svg>WhatsApp</a><a class="btn btn-primary" href="/contact/">Book a meeting</a></div>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/motion.js" defer></script>
+<script type="module" src="/assets/building3d.js"></script>
 </body>
 </html>
